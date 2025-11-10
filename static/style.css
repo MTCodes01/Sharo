@@ -1,0 +1,166 @@
+/* CSS Variables for theming */
+:root {
+    --bg-primary: #f9fafb;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f3f4f6;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-tertiary: #9ca3af;
+    --accent-primary: #3b82f6;
+    --accent-hover: #2563eb;
+    --border-color: #e5e7eb;
+    --border-dashed: #d1d5db;
+    --success-bg: #f0fdf4;
+    --success-text: #15803d;
+    --success-icon: #22c55e;
+    --error-bg: #fef2f2;
+    --error-border: #fecaca;
+    --error-text: #991b1b;
+    --error-icon: #ef4444;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --progress-bg: #dbeafe;
+    --progress-bar: #3b82f6;
+}
+
+.dark {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-tertiary: #64748b;
+    --accent-primary: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --border-color: #334155;
+    --border-dashed: #475569;
+    --success-bg: #064e3b;
+    --success-text: #6ee7b7;
+    --success-icon: #10b981;
+    --error-bg: #450a0a;
+    --error-border: #7f1d1d;
+    --error-text: #fca5a5;
+    --error-icon: #f87171;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --progress-bg: #1e3a8a;
+    --progress-bar: #38bdf8;
+}
+
+/* Apply theme variables */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    padding: 0.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: all 0.3s ease;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.theme-icon {
+    font-size: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:active .theme-icon {
+    transform: rotate(20deg);
+}
+
+/* Override Tailwind classes with CSS variables */
+.bg-gray-50 { background-color: var(--bg-primary) !important; }
+.bg-white { background-color: var(--bg-secondary) !important; }
+.text-gray-800 { color: var(--text-primary) !important; }
+.text-gray-600 { color: var(--text-secondary) !important; }
+.text-gray-400, .text-gray-500, .text-gray-700 { color: var(--text-tertiary) !important; }
+.text-blue-600 { color: var(--accent-primary) !important; }
+.bg-blue-500 { background-color: var(--accent-primary) !important; }
+.bg-blue-600 { background-color: var(--accent-hover) !important; }
+.border-gray-300 { border-color: var(--border-color) !important; }
+.border-dashed { border-color: var(--border-dashed) !important; }
+
+.shadow-md {
+    box-shadow: 0 4px 6px -1px var(--shadow), 0 2px 4px -1px var(--shadow) !important;
+}
+
+/* Success section */
+.bg-green-500 { color: var(--success-icon) !important; }
+
+/* Error section */
+.bg-red-50 { background-color: var(--error-bg) !important; }
+.border-red-200 { border-color: var(--error-border) !important; }
+.text-red-800 { color: var(--error-text) !important; }
+.text-red-700 { color: var(--error-text) !important; }
+.text-red-500 { color: var(--error-icon) !important; }
+
+/* Progress section */
+.bg-blue-100 { background-color: var(--progress-bg) !important; }
+.bg-blue-200 { background-color: var(--progress-bg) !important; }
+.text-blue-800 { color: var(--accent-primary) !important; }
+
+/* Input focus states */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dark input:focus, .dark select:focus, .dark textarea:focus {
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+#dropZone.drag-over {
+    border-color: var(--accent-primary);
+    background-color: var(--bg-tertiary);
+}
+
+/* Smooth transitions for all interactive elements */
+button, input, select, .theme-toggle, #dropZone {
+    transition: all 0.3s ease;
+}
+
+@keyframes copied {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.copied {
+    animation: copied 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+
+    .theme-toggle {
+        top: 1rem;
+        right: 1rem;
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+}

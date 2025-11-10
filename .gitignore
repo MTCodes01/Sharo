@@ -1,0 +1,76 @@
+# .gitignore - REST API common patterns (Node / Python / Go / Java)
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node
+node_modules/
+dist/
+build/
+npm-debug.log
+
+# Python
+venv/
+.env
+.venv/
+ENV/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Go / binaries
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Java / JVM
+target/
+*.class
+
+# Coverage / testing
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+
+# Database files (included as requested)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Environment / secrets
+.env.local
+.env.*.local
+secrets.*
+credentials.*
+
+# Docker
+docker-compose.override.yml
+.env.docker
+
+# Temporary / OS temp
+tmp/
+temp/
